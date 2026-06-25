@@ -9,26 +9,26 @@
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Detail |
 |---|---|
-| ✏ Air writing | Index finger draws in real time |
-| 🖐 5 gestures | Draw · Pause · Erase · Clear · Save |
-| 🎨 Colour palette | 8 presets + custom colour picker |
-| 🖌 Brush control | 1–50 px with live slider |
-| ⬜ Eraser | 5–100 px |
-| ↩ Undo / ↪ Redo | Up to 30 steps; Ctrl+Z / Ctrl+Y |
-| 💾 Save | PNG saved to `saved/` + browser download |
-| 🌐 Web UI | Runs in any browser over LAN |
+| Air writing | Index finger draws in real time |
+| 5 gestures | Draw · Pause · Erase · Clear · Save |
+| Colour palette | 8 presets + custom colour picker |
+| Brush control | 1–50 px with live slider |
+| Eraser | 5–100 px |
+| Undo / Redo | Up to 30 steps; Ctrl+Z / Ctrl+Y |
+| Save | PNG saved to `saved/` + browser download |
+| Web UI | Runs in any browser over LAN |
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone
 ```bash
-git clone https://github.com/YOUR_USERNAME/VisionWrite-AI.git
+git clone https://github.com/anushkaazad18/VisionWrite-AI.git
 cd VisionWrite-AI
 ```
 
@@ -54,22 +54,22 @@ Open **http://localhost:5000** in your browser.
 
 ---
 
-## 🤚 Gesture Guide
+## Gesture Guide
 
 | Gesture | Action |
 |---|---|
-| ☝️ Index finger | Draw |
-| ✌️ Index + middle | Pause (pen lift) |
-| 🤟 3 fingers | Switch to eraser |
-| 🖐 4 fingers | Clear canvas |
-| 👍 Thumb only | Save PNG |
+| Index finger | Draw |
+| Index + middle | Pause (pen lift) |
+| 3 fingers | Switch to eraser |
+| 4 fingers | Clear canvas |
+| Thumb only | Save PNG |
 
 Hold each gesture for ~½ second to confirm.  
 Customise thresholds in `config.py` → `GESTURE_DEBOUNCE_FRAMES`.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 VisionWrite-AI/
@@ -96,7 +96,7 @@ VisionWrite-AI/
 
 ---
 
-## ☁️ Deploy (free)
+## Deploy (free)
 
 ### Render
 1. Push to GitHub
@@ -104,7 +104,7 @@ VisionWrite-AI/
 3. Build: `pip install -r requirements.txt`
 4. Start: `gunicorn -w 1 -b 0.0.0.0:$PORT app:app`
 
-> ⚠️ Cloud deployment cannot access a local webcam.
+> Cloud deployment cannot access a local webcam.
 > For production, add WebRTC or replace the camera feed with a socket-based approach.
 
 ### Hugging Face Spaces
@@ -112,7 +112,7 @@ Use the Gradio or Docker SDK, swap the camera input for an `<input type="file">`
 
 ---
 
-## 🔮 Future Enhancements
+## Future Enhancements
 
 - [ ] Handwriting OCR (Tesseract / TrOCR)
 - [ ] Math equation recognition (MathPix API)
@@ -125,7 +125,7 @@ Use the Gradio or Docker SDK, swap the camera input for an `<input type="file">`
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 - **Python 3.11+** (3.13 compatible with `opencv-python-headless`)
 - **MediaPipe 0.10** — HandLandmarker (Tasks API)
@@ -136,7 +136,7 @@ Use the Gradio or Docker SDK, swap the camera input for an `<input type="file">`
 
 ---
 
-## 📄 License
+## License
 
 MIT — free for personal and commercial use.
 
