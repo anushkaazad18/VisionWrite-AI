@@ -23,12 +23,21 @@ import threading
 import logging
 import json
 from flask import Flask, Response, render_template, request, jsonify, send_from_directory
+from dotenv import load_dotenv
+load_dotenv()
 
-from config  import Config
+from config       import Config
 from hand_tracker import HandTracker
 from gestures     import GestureRecognizer
 from drawing      import DrawingCanvas
 from utils        import landmark_to_pixel
+from ai_analyzer  import AIAnalyzer
+
+_analyzer = None
+try:
+    _analyzer = AIAnalyzer()
+except Exception as e:
+    logging.warning(f"AIAnalyzer not available: {e}")
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 logging.basicConfig(
@@ -203,11 +212,11 @@ def _draw_hud(frame, gesture, fingertip, landmarks):
 
     # ── Gesture badge ──────────────────────────────────────────────────────────
     label_map = {
-        "draw":  ("✏  DRAW",  (0, 255, 170)),
-        "pause": ("✋  PAUSE", (255, 200, 0)),
-        "erase": ("⬜  ERASE", (255, 100, 100)),
-        "clear": ("🗑  CLEAR", (255, 50,  50)),
-        "save":  ("💾  SAVE",  (100, 255, 100)),
+        "draw":  ("DRAW",  (0, 255, 170)),
+        "pause": ("PAUSE", (255, 200, 0)),
+        "erase": ("ERASE", (255, 100, 100)),
+        "clear": ("CLEAR", (255, 50,  50)),
+        "save":  ("SAVE",  (100, 255, 100)),
     }
     if gesture in label_map:
         text, color = label_map[gesture]
@@ -315,6 +324,21 @@ def api_save():
         filename = os.path.basename(path)
         return jsonify(ok=True, path=path, filename=filename)
     return jsonify(ok=False, error="Canvas not initialised"), 500
+
+@app.route("/api/analyze", methods=["POST"])
+def api_analyze():
+    """Send the most recent saved drawing to Gemini for AI analysis."""
+    if not _analyzer:
+        return jsonify(ok=False, error="Gemini API key not configured."), 500
+
+    data     = request.get_json(force=True)
+    filename = data.get("filename")
+    if not filename:
+        return jsonify(ok=False, error="No filename provided."), 400
+
+    path   = os.path.join(Config.SAVE_DIR, filename)
+    result = _analyzer.analyze(path)
+    return jsonify(**result)
 
 
 @app.route("/api/status")

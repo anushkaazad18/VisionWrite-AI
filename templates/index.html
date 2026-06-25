@@ -69,11 +69,11 @@
     <section class="tool-section">
       <h3 class="tool-label">Gesture Guide</h3>
       <ul class="gesture-list">
-        <li><span class="gesture-icon">☝️</span> Draw</li>
-        <li><span class="gesture-icon">✌️</span> Pause</li>
-        <li><span class="gesture-icon">🤟</span> Erase</li>
-        <li><span class="gesture-icon">🖐️</span> Clear</li>
-        <li><span class="gesture-icon">👍</span> Save</li>
+        <li><span class="gesture-icon">INDEX FINGER:</span> Draw</li>
+        <li><span class="gesture-icon">VICTORY HAND:</span> Pause</li>
+        <li><span class="gesture-icon">YO SIGN:</span> Erase</li>
+        <li><span class="gesture-icon">FULL HAND:</span> Clear</li>
+        <li><span class="gesture-icon">THUMBS UP:</span> Save</li>
       </ul>
     </section>
 
@@ -103,7 +103,7 @@
       <!-- Save confirmation overlay -->
       <div class="save-overlay" id="saveOverlay">
         <div class="save-overlay__inner">
-          <span>💾</span>
+          <span>SAVE</span>
           <p>Drawing saved!</p>
           <a id="saveLink" href="#" download>Download PNG</a>
         </div>
@@ -118,6 +118,16 @@
     </div>
 
   </section>
+   <!-- ── AI ANALYSIS PANEL ─────────────────────────────────────────────── -->
+<aside class="ai-panel glass" id="aiPanel">
+  <div class="ai-panel__header">
+    <span class="ai-panel__icon">✦</span>
+    <h2>Gemini AI Analysis</h2>
+  </div>
+  <div class="ai-panel__body" id="aiBody">
+    <p class="ai-placeholder">Save a drawing to get AI analysis...</p>
+  </div>
+</aside>
 
 </main>
 

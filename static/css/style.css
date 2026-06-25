@@ -500,3 +500,70 @@ html, body {
   .topbar__actions .btn--ghost { display: none; }
   .topbar__status { display: none; }
 }
+/* ── AI Panel ─────────────────────────────────────────────────────────────── */
+.ai-panel {
+  width: 280px;
+  padding: 20px 16px;
+  border-left: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.ai-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-panel__header h2 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+.ai-panel__icon {
+  color: var(--accent2);
+  font-size: 16px;
+  animation: spin 6s linear infinite;
+}
+
+.ai-panel__body {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+.ai-placeholder {
+  color: var(--text-faint);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 40px;
+}
+
+.ai-loading {
+  color: var(--accent2);
+  font-size: 12px;
+  text-align: center;
+  margin-top: 40px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* Update grid to include AI panel */
+.layout {
+  grid-template-columns: 240px 1fr 280px !important;
+}
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 240px 1fr !important; }
+  .ai-panel { display: none; }
+}
